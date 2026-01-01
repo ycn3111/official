@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lions Community Web</title>
+  <style>
+    /* ShadowMC-like exact layout (blue version) */
+    :root {
+      --primary: #2563eb; /* blue instead of red */
+      --bg: #0b0f19;
+      --card: #111827;
+      --border: #1f2937;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #020617, #020617);
+      color: var(--text);
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><defs><linearGradient id='blueFire' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%2393c5fd'/><stop offset='50%' stop-color='%232563eb'/><stop offset='100%' stop-color='%230b0f19'/></linearGradient></defs><path d='M6 4 L6 44 L16 34 L22 58 L30 54 L22 30 L38 30 Z' fill='url(%23blueFire)' stroke='%2393c5fd' stroke-width='1.5'/><path d='M16 8 Q26 -4 28 10 Q22 14 16 8' fill='%2393c5fd'><animate attributeName='opacity' values='0.2;1;0.2' dur='0.3s' repeatCount='indefinite'/></path><path d='M20 14 Q34 4 36 20 Q28 22 20 14' fill='%233b82f6'><animate attributeName='opacity' values='0.1;0.9;0.1' dur='0.25s' repeatCount='indefinite'/></path><path d='M24 20 Q40 12 42 28 Q32 30 24 20' fill='%232563eb'><animate attributeName='opacity' values='0.1;0.8;0.1' dur='0.2s' repeatCount='indefinite'/></path></svg>") 6 4, auto;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><defs><linearGradient id='b' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%233b82f6'/><stop offset='100%' stop-color='%232563eb'/></linearGradient></defs><path d='M6 6 L42 24 L6 42 Z' fill='url(%23b)'/><circle cx='18' cy='18' r='2' fill='%23facc15'/><circle cx='24' cy='22' r='2' fill='%23ef4444'/><circle cx='20' cy='28' r='2' fill='%2322c55e'/><circle cx='28' cy='26' r='2' fill='%23a855f7'/><circle cx='16' cy='24' r='2' fill='%2338bdf8'/></svg>") 8 8, auto;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23ffb703'/><stop offset='60%' stop-color='%232563eb'/><stop offset='100%' stop-color='%230b0f19'/></linearGradient></defs><path d='M6 4 L6 36 L14 28 L20 44 L26 41 L20 26 L32 26 Z' fill='url(%23g)'/><path d='M14 6 Q20 0 22 8 Q18 10 14 6' fill='%23ffb703'><animate attributeName='opacity' values='0.2;0.8;0.2' dur='0.6s' repeatCount='indefinite'/></path><path d='M18 10 Q24 6 26 14 Q22 16 18 10' fill='%23ffd166'><animate attributeName='opacity' values='0.1;0.6;0.1' dur='0.5s' repeatCount='indefinite'/></path></svg>") 6 4, auto;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M4 2 L4 26 L10 20 L14 30 L18 28 L14 18 L22 18 Z' fill='%232563eb' stroke='%230b0f19' stroke-width='1.5'/></svg>") 2 2, auto;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M2 2 L2 22 L7 17 L11 27 L15 25 L11 15 L17 15 Z' fill='%232563eb' stroke='%230b1220' stroke-width='1'/></svg>") 0 0, auto;
+      overflow-x: hidden;
+    }
+
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(37,99,235,0.35), transparent 70%);
+      filter: blur(80px);
+      z-index: -1;
+      animation: float 18s infinite alternate ease-in-out;
+    }
+
+    body::after {
+      width: 600px;
+      height: 600px;
+      right: -150px;
+      top: 40%;
+      animation-duration: 22s;
+    }
+
+    body::before {
+      left: -150px;
+      top: 10%;
+    }
+
+    @keyframes float {
+      from { transform: translate(0,0); }
+      to { transform: translate(120px,-120px); }
+    }
+
+    /* NAVBAR */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav .logo {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: var(--primary);
+      text-shadow: 0 0 10px rgba(37,99,235,0.6);
+      transition: transform 0.2s ease, text-shadow 0.2s ease;
+    }
+
+    nav .logo:hover {
+      transform: scale(1.08);
+      text-shadow: 0 0 20px rgba(37,99,235,0.9);
+    }
+
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+      transform: scale(1.08);
+      text-shadow: 0 0 10px rgba(37, 99, 235, 0.8);
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 100px 20px 80px;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 15px;
+    }
+
+    .hero span {
+      color: var(--primary);
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: auto;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .hero .buttons {
+      margin-top: 30px;
+    }
+
+    .hero .btn {
+      display: inline-block;
+      padding: 14px 30px;
+      margin: 8px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      background: var(--primary);
+      color: white;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero .btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 0 25px rgba(37, 99, 235, 0.8);
+    }
+
+    .hero .btn.secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+
+    /* SECTIONS */
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 60px 20px;
+    }
+
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    .box {
+      position: relative;
+      background: var(--card);
+      padding: 38px;
+      border-radius: 14px;
+      width: 100%;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* PUBG-style glowing frame */
+    .box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      padding: 2px;
+      background: linear-gradient(120deg, transparent 20%, rgba(37,99,235,0.9), transparent 80%);
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: frameGlow 3s linear infinite;
+    }
+
+    @keyframes frameGlow {
+      from { background-position: 0% 50%; }
+      to { background-position: 200% 50%; }
+    }
+
+    .box:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 35px rgba(37, 99, 235, 0.6);
+    }
+
+    .box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(37, 99, 235, 0.5);
+    }
+
+    .box h2 {
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    .box ul {
+      list-style: none;
+    }
+
+    .box ul li {
+      margin-bottom: 8px;
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 25px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Lions Community</div>
+    <div>
+      <a href="#">Home</a>
+      <a href="#rules">Rules</a>
+      <a href="https://discord.gg/kpERA4PnRu" target="_blank">Discord</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <h1>Welcome to <span>Lions Community</span></h1>
+    <p>A professional Minecraft community server with events, competitions, and an active Discord.</p>
+    <div class="buttons">
+      <a class="btn" href="https://discord.gg/kpERA4PnRu" target="_blank">Join Discord</a>
+      <a class="btn secondary">Server IP: Coming Soon</a>
+    </div>
+  </div>
+
+  <section>
+    <div class="grid">
+      <div class="box">
+        <h2>Server Owners</h2>
+        <ul>
+          <li>👑 Aymen — Owner</li>
+          <li> Theo — Co-Owner</li>
+          <li> The Drop — Founder</li>
+          <li> Msonic — Founder</li>
+          <li> Bahaj — Founder</li>
+          <li> Its Takio - Founder</li>
+          <li> Levante - Founder</li>
+          <li> Sniper lolz - Founder</li>
+          <li> Spyfry - Founder</li>
+          <li> Thorkhagon - Founder</li>
+          <li> Dr4cos - Manager</li>
+          <li> 3Abdoz - Manager</li>
+        </ul>
+      </div>
+
+      <div class="box" id="rules">
+        <h2>Server Rules</h2>
+        <ul>
+          <li>🧱 <strong>Respect the Pride</strong> — Treat everyone with kindness. No hate speech, bullying, racism, sexism, or toxic behavior.</li>
+          <li>💬 <strong>Keep Chat Clean</strong> — No spamming, flooding, or trolling. Stay positive and respectful.</li>
+          <li>🎮 <strong>Minecraft Comes First</strong> — Focus on Minecraft topics. Use the correct channels for off-topic chats.</li>
+          <li>🚫 <strong>No Advertising or Self-Promo</strong> — No ads or promotions without staff approval.</li>
+          <li>🛠️ <strong>No Cheating or Exploits</strong> — Hacks, x-ray, or unfair mods are strictly forbidden.</li>
+          <li>🔊 <strong>Voice Chat Etiquette</strong> — No loud sounds, ear-rape, or constant background noise.</li>
+          <li>🏗️ <strong>Keep Things Organized</strong> — Post in the correct channels.</li>
+          <li>🦁 <strong>Respect Staff Decisions</strong> — Discuss disagreements calmly or via DM.</li>
+          <li>💡 <strong>Use Common Sense</strong> — If it feels wrong, it probably is.</li>
+          <li>🌟 <strong>Have Fun & Be Proud to Be a Lion</strong> — Build, play, and enjoy the community.</li>
+          <li>🔔 <strong>Do Not Ping Owners or Managers</strong> — Use tickets or ask Helpers unless it’s an emergency.</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Server Info</h2>
+        <ul>
+          <li>Status: Online soon</li>
+          <li>Version: Java</li>
+          <li>IP: Coming Soon</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Lions Community - All rights reserved
+  </footer>
+
+</body>
+</html>
